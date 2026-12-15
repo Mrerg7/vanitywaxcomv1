@@ -1,43 +1,77 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Semantic color tokens — dark-first luxury brand, light mode via toggle */
+/* Semantic color tokens — dark-first luxury brand, light mode via in-memory toggle */
 :root {
-  --color-surface: #fafafa;
+  --color-surface: #faf8f5;
   --color-elevated: #ffffff;
   --color-ink: #18181b;
   --color-muted: #52525b;
-  --color-line: rgba(24, 24, 27, 0.1);
-  --color-accent: #f59e0b;
-  --color-accent-soft: rgba(245, 158, 11, 0.12);
+  --color-line: rgba(24, 24, 27, 0.11);
+  --color-accent: #d97706;
+  --color-accent-soft: rgba(217, 119, 6, 0.12);
   --color-card: #ffffff;
-  --color-card-border: rgba(24, 24, 27, 0.1);
-  --color-header: rgba(250, 250, 250, 0.92);
+  --color-card-border: rgba(24, 24, 27, 0.11);
+  --color-header: rgba(250, 248, 245, 0.94);
   --color-btn-primary: #18181b;
   --color-btn-primary-text: #ffffff;
   --color-btn-secondary: transparent;
-  --color-btn-secondary-border: rgba(24, 24, 27, 0.2);
-  --color-on-dark: #18181b;
-  color-scheme: light dark;
+  --color-btn-secondary-border: rgba(24, 24, 27, 0.22);
+  --color-on-dark: #09090b;
+  color-scheme: light;
 }
 
 html.dark {
   --color-surface: #09090b;
-  --color-elevated: #18181b;
-  --color-ink: #e4e4e7;
+  --color-elevated: #141417;
+  --color-ink: #f4f4f5;
   --color-muted: #a1a1aa;
-  --color-line: rgba(255, 255, 255, 0.1);
+  --color-line: rgba(255, 255, 255, 0.11);
   --color-accent: #fbbf24;
-  --color-accent-soft: rgba(251, 191, 36, 0.12);
-  --color-card: rgba(24, 24, 27, 0.55);
-  --color-card-border: rgba(255, 255, 255, 0.1);
-  --color-header: rgba(9, 9, 11, 0.88);
+  --color-accent-soft: rgba(251, 191, 36, 0.13);
+  --color-card: rgba(24, 24, 27, 0.65);
+  --color-card-border: rgba(255, 255, 255, 0.11);
+  --color-header: rgba(9, 9, 11, 0.9);
   --color-btn-primary: #fafafa;
   --color-btn-primary-text: #09090b;
   --color-btn-secondary: transparent;
-  --color-btn-secondary-border: rgba(255, 255, 255, 0.2);
-  --color-on-dark: #fafafa;
+  --color-btn-secondary-border: rgba(255, 255, 255, 0.22);
+  --color-on-dark: #09090b;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -92,16 +126,7 @@ html.dark {
 
   section[id],
   footer {
-    scroll-margin-top: 5.5rem;
-  }
-
-  section[id] {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-  #nav,
-  header {
-    content-visibility: visible;
+    scroll-margin-top: 5.25rem;
   }
 
   ::selection {
@@ -117,7 +142,7 @@ html.dark {
   }
 
   .wax-gradient {
-    background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #dc2626 100%);
+    background: linear-gradient(135deg, #fbbf24 0%, #f97316 55%, #dc2626 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -126,22 +151,18 @@ html.dark {
   .premium-card {
     background: var(--color-card);
     border-color: var(--color-card-border);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .premium-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--color-accent);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    box-shadow: 0 18px 28px -8px rgb(0 0 0 / 0.18);
   }
 
   .nav-scrolled {
     background-color: var(--color-header);
     backdrop-filter: blur(12px);
-  }
-
-  .wax-glow {
-    box-shadow: 0 0 15px rgba(251, 191, 36, 0.15);
   }
 
   .detail-grid {
@@ -152,7 +173,7 @@ html.dark {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-x-3 px-8 py-4 font-semibold rounded-3xl transition-all active:scale-[0.985];
+    @apply inline-flex items-center justify-center gap-x-2.5 px-7 py-3.5 font-semibold rounded-2xl transition-all active:scale-[0.985];
     background: var(--color-btn-primary);
     color: var(--color-btn-primary-text);
     min-height: 48px;
@@ -162,12 +183,8 @@ html.dark {
     filter: brightness(0.92);
   }
 
-  html.dark .btn-primary:hover {
-    filter: brightness(0.96);
-  }
-
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-x-2 px-8 py-4 font-medium rounded-3xl transition-all;
+    @apply inline-flex items-center justify-center gap-x-2 px-7 py-3.5 font-medium rounded-2xl transition-all;
     background: var(--color-btn-secondary);
     border: 1px solid var(--color-btn-secondary-border);
     color: var(--color-ink);
@@ -180,57 +197,115 @@ html.dark {
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-x-3 px-8 py-4 font-semibold rounded-3xl transition-all active:scale-[0.985];
+    @apply inline-flex items-center justify-center gap-x-2.5 px-7 py-3.5 font-semibold rounded-2xl transition-all active:scale-[0.985];
     background: var(--color-accent);
-    color: var(--color-on-dark);
+    color: #09090b;
     min-height: 48px;
   }
 
   .btn-accent:hover {
-    filter: brightness(1.05);
+    filter: brightness(1.06);
   }
 
   .modern-pill {
-    @apply inline-block text-xs font-bold tracking-[1.5px] px-4 py-1 rounded-2xl;
+    @apply inline-block text-xs font-bold tracking-[1.5px] uppercase px-3.5 py-1 rounded-full;
     background: var(--color-accent-soft);
     color: var(--color-accent);
   }
 
   .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
 
-  .field {
-    @apply w-full px-4 py-3 rounded-2xl text-base border;
-    min-height: 48px;
-    background: var(--color-elevated);
-    color: var(--color-ink);
-    border-color: var(--color-line);
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
-  .field:focus {
-    border-color: var(--color-accent);
-    outline: none;
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  @media (pointer: coarse) {
-    a,
-    button {
-      min-height: 44px;
-    }
-    nav a,
-    nav button {
-      min-height: 48px;
-      min-width: 48px;
-    }
+  /* Signature gilded wax ribbon band below hero */
+  .gilded-band {
+    background: linear-gradient(180deg, #0d0b0a 0%, #16110e 52%, #09090b 100%);
+  }
+
+  .gilded-ribbon-1 {
+    animation: ribbonGlideA 12s ease-in-out infinite, ribbonSettle 3.5s ease-out 1 forwards;
+    transform-origin: center;
+  }
+
+  .gilded-ribbon-2 {
+    animation: ribbonGlideB 16s ease-in-out infinite, ribbonSettle 4.2s ease-out 1 forwards;
+    transform-origin: center;
+  }
+
+  .gilded-glow {
+    animation: glowPulse 9s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  /* Prose styling for Insights articles */
+  .article-prose h2 {
+    @apply font-display text-2xl sm:text-3xl tracking-tight text-ink mt-10 mb-4;
+  }
+  .article-prose h3 {
+    @apply font-display text-xl font-semibold text-ink mt-7 mb-3;
+  }
+  .article-prose p {
+    @apply text-muted leading-relaxed mb-5 text-base;
+  }
+  .article-prose ul {
+    @apply list-disc pl-6 space-y-2.5 text-muted mb-6;
+  }
+  .article-prose li {
+    @apply leading-relaxed;
+  }
+  .article-prose strong {
+    @apply text-ink font-semibold;
+  }
+}
+
+@keyframes ribbonGlideA {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(20px) translateY(-4px);
+  }
+}
+
+@keyframes ribbonGlideB {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-22px) translateY(4px);
+  }
+}
+
+@keyframes ribbonSettle {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.04);
   }
 }
 
@@ -238,10 +313,17 @@ html.dark {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  html.js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .gilded-ribbon-1,
+  .gilded-ribbon-2,
+  .gilded-glow {
+    animation: none !important;
+    opacity: 0.76;
+    transform: none !important;
   }
   *,
   *::before,

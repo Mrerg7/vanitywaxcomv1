@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import {
+  breadcrumbNode,
+  graph,
+  productNode,
+  webPageNode,
+  websiteNode,
+} from '../../lib/schema';
+
+const title = `Insights — ${SITE.domain} (Domain for Sale)`;
+const description = `Editorial notes on beauty studio naming, two-word .com brand clarity, and domain-only escrow transfers for ${SITE.domain}. ${SITE.askingLine}.`;
+
+const posts = [
+  {
+    href: '/insights/naming-a-body-waxing-studio/',
+    category: 'Naming',
+    readingTime: '3 min read',
+    title: 'Choosing a Memorable .com Name for a Waxing or Sugaring Studio',
+    description: 'Practical considerations for studio founders evaluating spoken clarity, spelling simplicity, and category fit.',
+  },
+  {
+    href: '/insights/what-makes-a-two-word-beauty-domain-clear/',
+    category: 'Brand Fit',
+    readingTime: '3 min read',
+    title: 'Why Two-Word .com Names Work Across Salons and Skincare Lines',
+    description: 'How concise, non-geographic .com domains adapt from physical booking spaces to packaged aftercare goods.',
+  },
+  {
+    href: '/insights/how-domain-transfers-work-with-escrow/',
+    category: 'Transfer',
+    readingTime: '3 min read',
+    title: 'How a Domain-Only Transfer Closes Through Independent Escrow',
+    description: 'Step-by-step overview of written terms, independent escrow funding, registrar transfer, and DNS handover.',
+  },
+];
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/insights/', title, description }),
+  breadcrumbNode([
+    { name: 'Home', path: '/' },
+    { name: 'Insights', path: '/insights/' },
+  ]),
+]);
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/insights/" jsonLd={jsonLd}>
+  <section class="py-12 sm:py-16 px-4 sm:px-6 detail-grid">
+    <div class="max-w-5xl mx-auto">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted mb-7">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-accent py-1.5 inline-block">{SITE.domain}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">Insights</li>
+        </ol>
+      </nav>
+
+      <div class="max-w-2xl mb-12">
+        <span class="modern-pill">Editorial Notes</span>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink mt-4 mb-4">
+          Naming &amp; transfer insights
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Neutral background notes accompanying the illustrative concept preview for {SITE.domain}. {SITE.askingLine}.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {posts.map((post) => (
+          <a href={post.href} class="premium-card rounded-3xl border border-line p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                <span class="font-mono uppercase tracking-[1.5px] text-accent">{post.category}</span>
+                <span class="text-muted">{post.readingTime}</span>
+              </div>
+              <h2 class="font-display text-xl font-semibold text-ink mb-3 leading-snug">
+                {post.title}
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">{post.description}</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+              Read note <span aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

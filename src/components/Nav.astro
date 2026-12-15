@@ -1,74 +1,81 @@
 ---
-import { ACQUISITION_MAILTO, OFFER_MAILTO } from '../config/site';
+import { NAV_LINKS, SITE } from '../consts';
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 border-b border-line bg-surface/90 backdrop-blur-lg" id="nav" aria-label="Primary">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-    <div class="flex items-center gap-x-3">
-      <a href="/" class="flex items-center gap-x-2 rounded-xl" aria-label="VanityWax.com — back to top">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center shrink-0">
-          <span class="text-zinc-950 font-black text-xl tracking-tighter">VW</span>
-        </div>
-        <div class="min-w-0">
-          <span class="font-display text-xl sm:text-2xl font-semibold tracking-tighter">vanitywax</span>
-          <span class="text-xs text-muted font-mono tracking-[3px] ml-0.5">.COM</span>
-        </div>
-      </a>
-    </div>
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-line bg-surface/92 backdrop-blur-lg" id="nav">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-x-2.5 rounded-xl shrink-0" aria-label={`${SITE.domain} — home`}>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center shrink-0">
+        <span class="text-zinc-950 font-black text-lg tracking-tighter">VW</span>
+      </div>
+      <div class="min-w-0 leading-none">
+        <span class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ink">vanitywax</span><span class="text-xs text-muted font-mono tracking-[2px] ml-0.5">.COM</span>
+      </div>
+    </a>
 
-    <!-- Desktop Nav -->
-    <div class="hidden md:flex items-center gap-x-8 text-sm">
-      <a href="#why" class="hover:text-accent transition-colors text-muted py-3">Why This Domain</a>
-      <a href="#detail" class="hover:text-accent transition-colors text-muted py-3">The Industry</a>
-      <a href="#for" class="hover:text-accent transition-colors text-muted py-3">Perfect For</a>
-      <a href="#faq" class="hover:text-accent transition-colors text-muted py-3">FAQ</a>
-      <a href="#acquire" class="hover:text-accent transition-colors text-muted py-3">Acquire</a>
-    </div>
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-x-6 text-sm">
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} class="hover:text-accent transition-colors text-muted py-2">
+          {link.label}
+        </a>
+      ))}
+    </nav>
 
-    <div class="flex items-center gap-x-2 sm:gap-x-3">
+    <div class="flex items-center gap-x-2">
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle dark mode"
-        class="w-12 h-12 inline-flex items-center justify-center rounded-2xl border border-line hover:bg-elevated transition-all shrink-0"
+        aria-label="Toggle color theme"
+        class="w-11 h-11 inline-flex items-center justify-center rounded-xl border border-line hover:bg-elevated transition-all shrink-0"
       >
-        <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
-        <svg id="theme-icon-moon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
         </svg>
       </button>
 
       <a
-        href={OFFER_MAILTO}
-        data-track="nav-make-offer"
-        class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 min-h-[48px] text-sm font-semibold rounded-2xl border border-line hover:bg-elevated transition-all active:scale-[0.985]"
+        href={SITE.mailto}
+        class="inline-flex items-center justify-center px-4 sm:px-5 min-h-[44px] text-sm font-semibold rounded-xl bg-accent text-zinc-950 hover:brightness-105 transition-all"
       >
-        Make Offer
-      </a>
-      <a
-        href="#acquire"
-        data-track="nav-acquire"
-        class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 min-h-[48px] text-sm font-semibold rounded-2xl btn-primary !px-5"
-      >
-        <span class="hidden sm:inline">Acquire Now</span>
-        <span class="sm:hidden">Acquire</span>
+        <span class="hidden sm:inline">Inquire by Email</span>
+        <span class="sm:hidden">Inquire</span>
       </a>
 
-      <!-- Mobile Menu Button (48px target) -->
       <button
         id="mobile-menu-btn"
         type="button"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="md:hidden w-12 h-12 inline-flex items-center justify-center text-muted hover:text-ink rounded-2xl shrink-0"
+        class="md:hidden w-11 h-11 inline-flex items-center justify-center text-muted hover:text-ink rounded-xl border border-line shrink-0"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
   </div>
-</nav>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden md:hidden border-t border-line bg-surface px-4 py-4 space-y-1"
+  >
+    {NAV_LINKS.map((link) => (
+      <a
+        href={link.href}
+        class="flex items-center min-h-[44px] px-3 rounded-xl text-base font-medium text-ink hover:bg-elevated hover:text-accent transition-colors"
+      >
+        {link.label}
+      </a>
+    ))}
+    <div class="pt-3 mt-2 border-t border-line">
+      <a href={SITE.mailto} class="btn-accent w-full text-sm">
+        Email {SITE.email}
+      </a>
+    </div>
+  </nav>
+</header>

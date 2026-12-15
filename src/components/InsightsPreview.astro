@@ -1,0 +1,57 @@
+---
+const articles = [
+  {
+    href: '/insights/naming-a-body-waxing-studio/',
+    category: 'Naming',
+    title: 'Choosing a Memorable .com Name for a Waxing or Sugaring Studio',
+    summary: 'How spoken clarity, spelling simplicity, and category fit support repeat appointment booking.',
+  },
+  {
+    href: '/insights/what-makes-a-two-word-beauty-domain-clear/',
+    category: 'Brand Fit',
+    title: 'Why Two-Word .com Names Work Across Salons and Skincare Lines',
+    summary: 'Evaluating how a concise brand domain bridges physical studio spaces, packaging, and direct retail.',
+  },
+  {
+    href: '/insights/how-domain-transfers-work-with-escrow/',
+    category: 'Transfer',
+    title: 'How a Domain-Only Transfer Closes Through Independent Escrow',
+    summary: 'A neutral walkthrough of written agreement, escrow verification, registrar transfer, and DNS handover.',
+  },
+];
+---
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-line">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+    <div>
+      <p class="modern-pill mb-3">Editorial Notes</p>
+      <h2 class="font-display text-3xl sm:text-4xl tracking-tight text-ink">
+        Naming &amp; transfer insights
+      </h2>
+    </div>
+    <a href="/insights/" class="text-sm font-semibold text-accent hover:underline underline-offset-4 py-1">
+      Browse all notes &rarr;
+    </a>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    {articles.map((item, i) => (
+      <a
+        href={item.href}
+        class="premium-card rounded-3xl border border-line p-6 flex flex-col justify-between reveal"
+        style={`--reveal-delay: ${i * 70}ms`}
+      >
+        <div>
+          <span class="text-xs font-mono uppercase tracking-[1.6px] text-accent">{item.category}</span>
+          <h3 class="font-display text-xl font-semibold text-ink mt-2.5 mb-2.5 leading-snug">
+            {item.title}
+          </h3>
+          <p class="text-muted text-sm leading-relaxed">{item.summary}</p>
+        </div>
+        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+          Read note <span aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</section>

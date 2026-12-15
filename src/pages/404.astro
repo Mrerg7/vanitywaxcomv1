@@ -1,29 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { OFFER_MAILTO, ACQUISITION_MAILTO } from '../config/site';
+import { SITE } from '../consts';
+import { graph, productNode, webPageNode, websiteNode } from '../lib/schema';
+
+const title = `Page Not Found — ${SITE.domain} (Domain for Sale)`;
+const description = `The requested page does not exist. ${SITE.domain} is an illustrative concept preview for a domain-only sale. ${SITE.askingLine}.`;
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/404.html', title, description }),
+]);
 ---
-<BaseLayout
-  title="Page Not Found — VanityWax.com"
-  description="The page you're looking for doesn't exist. VanityWax.com is available for acquisition."
-  noindex={true}
-  pathname="/404/"
->
-  <main id="main" class="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-    <p class="text-sm font-medium uppercase tracking-[0.25em] text-accent">404</p>
-    <h1 class="mt-4 text-4xl sm:text-5xl font-display tracking-tight text-ink lg:text-7xl">Page not found</h1>
-    <p class="mt-6 max-w-md text-lg leading-8 text-muted">
-      The page you're looking for doesn't exist or has been moved.
-    </p>
-    <div class="mt-10 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-      <a href="/" class="inline-flex items-center justify-center rounded-xl bg-accent text-on-dark px-6 py-4 min-h-[48px] text-base font-semibold transition hover:brightness-110">
-        ← Back to home
-      </a>
-      <a href={OFFER_MAILTO} data-track="404-offer" class="inline-flex items-center justify-center rounded-xl btn-secondary px-6 py-4 min-h-[48px] text-base font-semibold">
-        Make an Offer
-      </a>
+
+<BaseLayout title={title} description={description} canonicalPath="/404.html" noindex={true} jsonLd={jsonLd}>
+  <section class="py-20 sm:py-28 px-4 sm:px-6 detail-grid">
+    <div class="max-w-2xl mx-auto text-center">
+      <span class="modern-pill">404 &middot; Not Found</span>
+      <h1 class="font-display text-4xl sm:text-5xl tracking-tight text-ink mt-5 mb-4">
+        Page not found.
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed mb-8">
+        The requested page does not exist. {SITE.domain} is an illustrative concept preview for a domain-only sale. {SITE.askingLine}.
+      </p>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a href="/" class="btn-accent text-base">Back to homepage</a>
+        <a href="/acquire/" class="btn-secondary text-base">Acquisition details</a>
+        <a href={SITE.mailto} class="btn-primary text-base">Email {SITE.email}</a>
+      </div>
     </div>
-    <p class="mt-8 text-sm text-muted">
-      Or email <a href={ACQUISITION_MAILTO} class="text-accent underline underline-offset-4">sales@desertrich.com</a> about VanityWax.com.
-    </p>
-  </main>
+  </section>
 </BaseLayout>

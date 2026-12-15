@@ -1,53 +1,78 @@
 ---
-import { cfImageUrl, CF_IMAGES } from '../config/site';
+import { SITE } from '../consts';
 ---
 
-<section id="why" class="max-w-5xl mx-auto px-4 sm:px-6 py-20 border-b border-line">
-  <div class="grid lg:grid-cols-2 gap-12 items-center">
+<section id="why" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-line">
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
     <div class="reveal">
-      <p class="modern-pill mb-4">WHY THIS DOMAIN</p>
-      <h2 class="font-display text-3xl sm:text-4xl tracking-tight mb-6">
-        A name that commands premium pricing from day one
+      <p class="modern-pill mb-4">Name Strengths</p>
+      <h2 class="font-display text-3xl sm:text-4xl tracking-tight text-ink mb-5">
+        Immediate clarity for body waxing and esthetics brands
       </h2>
       <p class="text-muted leading-relaxed mb-6">
-        VanityWax.com is more than a domain — it's instant brand authority in the $12B+
-        hair removal and body waxing industry. In a market where trust and luxury perception drive revenue,
-        this name positions your business at the top from the very first visit.
+        {SITE.displayDomain} pairs two familiar words — vanity and wax — in a nine-letter .com that reads naturally on studio signage, appointment links, product labels, and retail packaging without extra explanation.
       </p>
       <ul class="space-y-3 text-ink">
         <li class="flex items-start gap-x-3">
           <svg class="w-5 h-5 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Instantly communicates premium-tier hair removal and waxing services</span>
+          <span>Direct, unmistakable category wording for body waxing and sugaring studios</span>
         </li>
         <li class="flex items-start gap-x-3">
           <svg class="w-5 h-5 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Memorable, brandable, and linguistically authoritative</span>
+          <span>Easy to say aloud, remember after a referral, and type on mobile without hyphens</span>
         </li>
         <li class="flex items-start gap-x-3">
           <svg class="w-5 h-5 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Exact-match keyword domain for high-intent beauty search traffic</span>
+          <span>Flexible enough to anchor a local salon group, skincare formulation line, or retail store</span>
         </li>
       </ul>
     </div>
-    <div class="relative reveal" style="--reveal-delay: 120ms">
-      <div class="rounded-3xl overflow-hidden border border-line">
-        <img
-          src={cfImageUrl(CF_IMAGES.heroImageId)}
-          alt="VanityWax.com — Premium Body Waxing Domain"
-          class="w-full h-auto"
-          width="600"
-          height="400"
-          loading="lazy"
-          decoding="async"
-        />
+
+    <!-- Custom SVG brand-architecture visual preserving the warm amber glow aesthetic -->
+    <div class="relative reveal" style="--reveal-delay: 100ms">
+      <div class="rounded-3xl border border-line bg-elevated/90 p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center justify-between text-xs font-mono uppercase tracking-[1.8px] text-muted pb-4 border-b border-line">
+          <span>Identity Specimen</span>
+          <span class="text-accent">.com &middot; 9 letters</span>
+        </div>
+
+        <div class="py-7 text-center">
+          <div class="text-xs uppercase tracking-[3px] text-muted mb-2">Wordmark Balance</div>
+          <div class="font-display text-3xl sm:text-4xl tracking-tight text-ink">
+            <span>vanity</span><span class="wax-gradient">wax</span><span class="text-muted text-2xl">.com</span>
+          </div>
+          <p class="mt-3 text-xs text-muted">Two syllables + one syllable &middot; alliterative V / W cadence</p>
+        </div>
+
+        <svg viewBox="0 0 420 120" class="w-full h-auto block" role="img" aria-label="Illustrative diagram showing vanitywax.com across studio signage, product packaging, and web address">
+          <defs>
+            <linearGradient id="specBar" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="55%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#f3c6bd" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="10" width="124" height="96" rx="14" fill="currentColor" fill-opacity="0.04" stroke="#fbbf24" stroke-opacity="0.32" />
+          <rect x="148" y="10" width="124" height="96" rx="14" fill="currentColor" fill-opacity="0.04" stroke="#f97316" stroke-opacity="0.32" />
+          <rect x="290" y="10" width="124" height="96" rx="14" fill="currentColor" fill-opacity="0.04" stroke="#f3c6bd" stroke-opacity="0.36" />
+          <rect x="24" y="28" width="88" height="4" rx="2" fill="url(#specBar)" />
+          <rect x="166" y="28" width="88" height="4" rx="2" fill="url(#specBar)" />
+          <rect x="308" y="28" width="88" height="4" rx="2" fill="url(#specBar)" />
+          <text x="68" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600" font-family="Inter, sans-serif">Studio</text>
+          <text x="68" y="84" text-anchor="middle" fill="#a1a1aa" font-size="10.5" font-family="Inter, sans-serif">Booking &amp; Signage</text>
+          <text x="210" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600" font-family="Inter, sans-serif">Product</text>
+          <text x="210" y="84" text-anchor="middle" fill="#a1a1aa" font-size="10.5" font-family="Inter, sans-serif">Wax &amp; Aftercare</text>
+          <text x="352" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600" font-family="Inter, sans-serif">Retail</text>
+          <text x="352" y="84" text-anchor="middle" fill="#a1a1aa" font-size="10.5" font-family="Inter, sans-serif">Direct Storefront</text>
+        </svg>
       </div>
-      <div class="absolute -bottom-4 -right-4 w-48 h-48 rounded-full bg-accent/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-4 -right-4 w-44 h-44 rounded-full bg-accent/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
     </div>
   </div>
 </section>

@@ -3,32 +3,32 @@ const useCases = [
   {
     filter: 'salon',
     icon: 'spa',
-    title: 'Waxing Salons',
-    body: 'Establish instant authority for your premium body waxing studio.',
+    title: 'Waxing Studios',
+    body: 'A boutique brand identity for full-body, brow, and facial waxing appointments.',
   },
   {
     filter: 'studio',
     icon: 'droplet',
-    title: 'Sugaring Studios',
-    body: 'Build a brand around natural, organic hair removal techniques.',
+    title: 'Sugaring Boutiques',
+    body: 'Clean positioning for botanical sugaring bars and gentle hair-removal salons.',
   },
   {
     filter: 'clinic',
     icon: 'bolt',
-    title: 'Laser Clinics',
-    body: 'Own the digital front door for medical-grade laser hair removal.',
+    title: 'Esthetics Clinics',
+    body: 'A refined digital front door for licensed esthetics and hair-removal studios.',
   },
   {
     filter: 'product',
     icon: 'bag',
-    title: 'Product Brands',
-    body: 'Launch a skincare and waxing product line with a memorable domain.',
+    title: 'Skincare & Wax Labels',
+    body: 'Package hard wax beads, pre-wax cleansers, and calming post-wax serums under one name.',
   },
   {
     filter: 'ecommerce',
     icon: 'globe',
-    title: 'E-Commerce',
-    body: 'Dominate online retail for waxing supplies and professional skincare.',
+    title: 'Supply & Retail Storefronts',
+    body: 'A direct-to-consumer or trade storefront for waxing warmers, tools, and aftercare.',
   },
 ];
 
@@ -38,7 +38,7 @@ const filters = [
   { label: 'Studios', filter: 'studio' },
   { label: 'Clinics', filter: 'clinic' },
   { label: 'Products', filter: 'product' },
-  { label: 'E-Commerce', filter: 'ecommerce' },
+  { label: 'Retail', filter: 'ecommerce' },
 ];
 
 function iconSvg(name: string) {
@@ -53,24 +53,25 @@ function iconSvg(name: string) {
 }
 ---
 
-<section id="for" class="max-w-5xl mx-auto px-4 sm:px-6 py-20 border-b border-line">
+<section id="for" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-line">
   <div class="max-w-3xl mb-8 reveal">
-    <p class="modern-pill mb-4">PERFECT FOR</p>
-    <h2 class="font-display text-3xl sm:text-4xl tracking-tight">
-      A versatile brand for the modern beauty industry
+    <p class="modern-pill mb-4">Illustrative Use Cases</p>
+    <h2 class="font-display text-3xl sm:text-4xl tracking-tight text-ink">
+      A versatile name across modern esthetics and retail
     </h2>
   </div>
 
-  <!-- Category filter chips -->
-  <div class="flex flex-wrap gap-2 mb-8 reveal" role="group" aria-label="Filter use cases">
+  <!-- Preserved category filter chips -->
+  <div class="flex flex-wrap gap-2 mb-8 reveal" role="group" aria-label="Filter illustrative use cases">
     {filters.map((u, i) => (
       <button
         type="button"
         data-filter={u.filter}
+        aria-pressed={i === 0 ? 'true' : 'false'}
         class={`usecase-filter px-4 py-2 min-h-[44px] text-sm font-medium rounded-2xl border transition-all ${
           i === 0
-            ? 'bg-accent text-on-dark border-accent'
-            : 'bg-elevated border-line hover:bg-accent-soft hover:border-accent'
+            ? 'bg-accent text-zinc-950 border-accent'
+            : 'bg-elevated border-line text-ink hover:bg-accent-soft hover:border-accent'
         }`}
       >
         {u.label}
@@ -90,7 +91,7 @@ function iconSvg(name: string) {
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconSvg(u.icon)} />
           </svg>
         </div>
-        <h3 class="font-semibold mb-2">{u.title}</h3>
+        <h3 class="font-semibold text-ink mb-2">{u.title}</h3>
         <p class="text-muted text-sm leading-relaxed">{u.body}</p>
       </div>
     ))}
